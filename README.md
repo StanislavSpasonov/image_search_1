@@ -1,6 +1,15 @@
-# Pixabay Image Search
+# Image Search MVP
 
-MVP image search app built with Vite, React, and TypeScript.
+MVP image search app built with Vite, React, TypeScript, and the Pixabay API.
+
+## Features
+
+- Search images through Pixabay.
+- Russian search language by default.
+- Toast notification with the number of found images.
+- Infinite scroll pagination.
+- Responsive image grid.
+- Local API key through Vite env variables.
 
 ## Local Setup
 
