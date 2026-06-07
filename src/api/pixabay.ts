@@ -19,7 +19,12 @@ interface SearchImagesOptions {
 }
 
 function getApiKey() {
-  return import.meta.env.VITE_PIXABAY_API_KEY?.trim();
+  const runtimeApiKey =
+    typeof window !== 'undefined'
+      ? window.__APP_CONFIG__?.VITE_PIXABAY_API_KEY
+      : undefined;
+
+  return runtimeApiKey?.trim() || import.meta.env.VITE_PIXABAY_API_KEY?.trim();
 }
 
 function assertPixabayResponse(data: unknown): asserts data is PixabaySearchResponse {

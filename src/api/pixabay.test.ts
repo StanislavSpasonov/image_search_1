@@ -30,6 +30,7 @@ describe('searchImages', () => {
   });
 
   afterEach(() => {
+    window.__APP_CONFIG__ = undefined;
     vi.unstubAllEnvs();
     vi.restoreAllMocks();
   });
@@ -56,6 +57,24 @@ describe('searchImages', () => {
     expect(requestUrl.searchParams.get('safesearch')).toBe('true');
     expect(requestUrl.searchParams.get('page')).toBe('2');
     expect(requestUrl.searchParams.get('per_page')).toBe(String(PIXABAY_PER_PAGE));
+  });
+
+  it('prefers runtime Docker config over build-time env', async () => {
+    window.__APP_CONFIG__ = {
+      VITE_PIXABAY_API_KEY: 'runtime-key',
+    };
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify(mockResponse), {
+        headers: { 'Content-Type': 'application/json' },
+        status: 200,
+      }),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+
+    await searchImages('Берлин', 1);
+    const requestUrl = new URL(fetchMock.mock.calls[0][0] as string);
+
+    expect(requestUrl.searchParams.get('key')).toBe('runtime-key');
   });
 
   it('throws a readable error when the API key is missing', async () => {
